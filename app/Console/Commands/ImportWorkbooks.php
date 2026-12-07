@@ -100,10 +100,15 @@ class ImportWorkbooks extends Command
 
     private function importActivity(array $row): bool
     {
+        $price = Validator::make(['price' => $row['Prijs']], [
+            'price' => ['required', 'integer', 'min:0', 'max:9999999999'],
+        ])->validate();
+        $cents = (int) $price['price'];
+
         $data = [
             'name' => $this->text($row['Naam']),
             'description' => $this->text($row['Beschrijving']) ?: null,
-            'price' => $row['Prijs'],
+            'price' => sprintf('%d.%02d', intdiv($cents, 100), $cents % 100),
             'min_people' => $row['Min Personen'],
             'max_people' => $row['Max Personen'],
             'duration_minutes' => $row['Duur (minuten)'],
