@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nostium · Reserveringen</title>
+  <link rel="stylesheet" href="/workspace/style.css">
+  <script type="module" src="/workspace/app.js"></script>
+</head>
+<body>
+  <main id="login" class="login">
+    <form id="login-form" class="login-card">
+      <div class="brand"><span class="mark">N</span> Nostium</div>
+      <h1>Inloggen</h1>
+      <p class="muted">Log in om je reserveringen te bekijken.</p>
+      <label>E-mailadres<input type="email" name="email" autocomplete="username" required></label>
+      <label>Wachtwoord<input type="password" name="password" autocomplete="current-password" required></label>
+      <p class="error" role="alert" hidden></p>
+      <button class="primary">Inloggen</button>
+    </form>
+  </main>
+
+  <div id="workspace" class="workspace" hidden>
+    <aside class="sidebar">
+      <div class="brand"><span class="mark">N</span> Nostium</div>
+      <nav aria-label="Hoofdnavigatie">
+        <button data-view="reservations">Reserveringen</button>
+        <button data-view="activities" hidden>Activiteiten</button>
+      </nav>
+      <button id="logout" class="logout">Uitloggen</button>
+    </aside>
+    <main class="content">
+      <header class="page-header">
+        <div><p id="role" class="role"></p><h1 id="page-title"></h1></div>
+        <button id="add" class="primary" hidden></button>
+      </header>
+      <div id="status" class="status" role="status" hidden></div>
+
+      <section id="reservations" aria-labelledby="page-title">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Activiteit</th><th id="guest-heading">Gast</th><th>Start</th><th>Einde</th><th>Personen</th></tr></thead>
+            <tbody id="reservation-rows"></tbody>
+          </table>
+          <p id="reservation-empty" class="empty" hidden>Er zijn geen reserveringen.</p>
+        </div>
+      </section>
+      <section id="activities" aria-labelledby="page-title" hidden>
+        <div id="activity-grid" class="activity-grid"></div>
+        <p id="activity-empty" class="empty" hidden>Er zijn geen activiteiten.</p>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="reservation-dialog">
+    <form id="reservation-form">
+      <h2>Nieuwe reservering</h2>
+      <label>Activiteit<select name="activity_id" required></select></label>
+      <label>Gast<select name="guest_id" required></select></label>
+      <label>Personen<input name="people" type="number" min="1" value="1" required></label>
+      <div class="fields">
+        <label>Start<input name="starts_at" type="datetime-local" required></label>
+        <label>Einde<input name="ends_at" type="datetime-local" required></label>
+      </div>
+      <p class="error" role="alert" hidden></p>
+      <footer><button type="button" class="secondary" data-close>Annuleren</button><button class="primary">Reserveren</button></footer>
+    </form>
+  </dialog>
+
+  <dialog id="activity-dialog">
+    <form id="activity-form">
+      <h2 id="activity-form-title">Nieuwe activiteit</h2>
+      <label>Naam<input name="name" maxlength="255" required></label>
+      <label>Beschrijving<textarea name="description" rows="3"></textarea></label>
+      <div class="fields">
+        <label>Prijs in EUR<input name="price" type="number" min="0" step="0.01" required></label>
+        <label>Duur in minuten<input name="duration_minutes" type="number" min="1" required></label>
+        <label>Min. personen<input name="min_people" type="number" min="1" required></label>
+        <label>Max. personen<input name="max_people" type="number" min="1" required></label>
+      </div>
+      <label class="checkbox"><input name="active" type="checkbox" checked> Actief</label>
+      <p class="error" role="alert" hidden></p>
+      <footer><button type="button" class="secondary" data-close>Annuleren</button><button class="primary">Opslaan</button></footer>
+    </form>
+  </dialog>
+</body>
+</html>

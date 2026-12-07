@@ -1,0 +1,9 @@
+/.env
+/vendor/
+/database/*.sqlite*
+/bootstrap/cache/*.php
+/storage/logs/*.log
+*.xlsx
+.DS_Store
+/storage/framework/cache/
+/storage/framework/views/*.php
